@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Closetly</title>
+  <style>
+    :root {
+      --accent: #7C3AED;
+      --accent-light: #A78BFA;
+      --bg: #0F0F1A;
+      --surface: #1A1A2E;
+      --border: rgba(255,255,255,0.08);
+      --text: #F1F0FF;
+      --muted: rgba(241,240,255,0.55);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── header ── */
+    header {
+      background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #7C3AED, #4C1D95);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(124,58,237,0.4);
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.30);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--accent-light);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .header-meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── main ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── intro card ── */
+    .intro-card {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.20);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 40px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── sections ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .section:hover {
+      border-color: rgba(124,58,237,0.30);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      background: linear-gradient(135deg, #7C3AED, #4C1D95);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124,58,237,0.30);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      padding-top: 4px;
+    }
+
+    .section-body {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      padding-left: 48px;
+    }
+
+    /* ── contact ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(76,29,149,0.08));
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .contact-card a {
+      display: inline-block;
+      background: linear-gradient(135deg, #7C3AED, #4C1D95);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .contact-card a:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* ── footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    /* ── mobile ── */
+    @media (max-width: 600px) {
+      .section { padding: 20px; }
+      .section-body { padding-left: 0; padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">👗</div>
+    <span class="logo-text">Closetly</span>
+  </div>
+  <div class="header-badge">📄 Yasal Belge</div>
+  <h1>Gizlilik Politikası</h1>
+  <p class="header-meta">Son güncelleme: Haziran 2025</p>
+</header>
+
+<main>
+  <div class="intro-card">
+    Closetly olarak kişisel verilerinizin güvenliğini en üst önceliğimiz olarak görüyoruz.
+    Bu Gizlilik Politikası, hangi verileri topladığımızı, nasıl kullandığımızı ve haklarınızı açıklamaktadır.
+    Uygulamayı kullanarak bu politikayı kabul etmiş sayılırsınız.
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Toplanan Veriler</div>
+    </div>
+    <div class="section-body">
+      Closetly, hizmetlerimizi sunmak amacıyla ad, e-posta adresi, profil fotoğrafı ve kıyafet görselleri
+      gibi kişisel verilerinizi toplar. Sanal deneme özelliğini kullanırken yüklediğiniz fotoğraflar
+      yalnızca işleme amaçlı saklanır ve üçüncü taraflarla paylaşılmaz.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Verilerin Kullanımı</div>
+    </div>
+    <div class="section-body">
+      Topladığımız veriler; hesap yönetimi, kişiselleştirilmiş öneriler sunma ve uygulama performansını
+      iyileştirme amacıyla kullanılır. Pazarlama iletişimleri için rızanız olmadan verilerinizi kullanmayız.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Veri Güvenliği</div>
+    </div>
+    <div class="section-body">
+      Verileriniz, SSL şifreleme ve güvenli sunucu altyapısı kullanılarak korunmaktadır.
+      Hesabınıza yetkisiz erişimi önlemek için endüstri standardı güvenlik protokolleri uygulanmaktadır.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Çerezler ve İzleme</div>
+    </div>
+    <div class="section-body">
+      Uygulama deneyimini iyileştirmek amacıyla analitik araçlar kullanılmaktadır.
+      Konum verisi yalnızca açıkça izin vermeniz halinde ve hava durumu tabanlı kombin önerileri için işlenir.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Üçüncü Taraf Hizmetler</div>
+    </div>
+    <div class="section-body">
+      Closetly, ödeme işlemleri ve bildirimler için güvenilir üçüncü taraf sağlayıcılarla çalışabilir.
+      Bu sağlayıcıların kendi gizlilik politikaları geçerlidir; kullanıcı verilerini koruma sorumluluğu
+      bu sağlayıcılara da aittir.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Verileriniz Üzerindeki Haklarınız</div>
+    </div>
+    <div class="section-body">
+      Hesap silme talebinde bulunarak tüm kişisel verilerinizin silinmesini talep edebilirsiniz.
+      Veri taşıma, düzeltme veya erişim talepleri için destek ekibimizle iletişime geçebilirsiniz.
+      KVKK kapsamındaki haklarınızı kullanmak için aşağıdaki e-posta adresine başvurabilirsiniz.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">Politika Değişiklikleri</div>
+    </div>
+    <div class="section-body">
+      Bu Gizlilik Politikası zaman zaman güncellenebilir. Önemli değişiklikler için uygulama içinde
+      bildirim yapılacak veya e-posta ile haberdar edileceksiniz. Güncel politika her zaman
+      bu sayfada yayınlanacaktır.
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <h2>Sorularınız mı var?</h2>
+    <p>Gizlilik politikamızla ilgili her türlü soru ve talebiniz için bize ulaşın.</p>
+    <a href="mailto:privacy@closetly.app">privacy@closetly.app</a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Closetly · Tüm hakları saklıdır</p>
+  <p style="margin-top:8px">
+    <a href="terms-of-use.html">Kullanım Şartları</a>
+  </p>
+</footer>
+
+</body>
+</html>
